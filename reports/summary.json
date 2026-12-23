@@ -1,0 +1,268 @@
+{
+ "today": {
+  "on_time": 0.29243230660634023,
+  "shelf_cost": 755191.7203779793
+ },
+ "simulated_today": {
+  "on_time": 0.293975,
+  "days_late_when_late": 5.2109046855414975,
+  "held_up_by": {
+   "Mechanical seal": 0.506,
+   "Wear rings": 0.127,
+   "Gasket": 0.111,
+   "Drive": 0.088,
+   "Casing": 0.051,
+   "Fasteners": 0.038,
+   "Motor": 0.033,
+   "Impeller": 0.015,
+   "Shaft": 0.013,
+   "Bearings": 0.007,
+   "Coupling": 0.006,
+   "Baseplate": 0.005
+  }
+ },
+ "each_part_95": 0.5403600876626367,
+ "paths": {
+  "most likely to be late first": [
+   {
+    "part": "Mechanical seal",
+    "lead": 91,
+    "on_time": 0.49251136699419384,
+    "shelf_cost": 826151.0310019776
+   },
+   {
+    "part": "Wear rings",
+    "lead": 41,
+    "on_time": 0.5805871964525132,
+    "shelf_cost": 831096.0885464482
+   },
+   {
+    "part": "Gasket",
+    "lead": 18,
+    "on_time": 0.6832972393398803,
+    "shelf_cost": 831466.9390406515
+   },
+   {
+    "part": "Drive",
+    "lead": 90,
+    "on_time": 0.7444969249957321,
+    "shelf_cost": 1081675.8413125237
+   },
+   {
+    "part": "Fasteners",
+    "lead": 13,
+    "on_time": 0.7928413606078425,
+    "shelf_cost": 1082136.3402192153
+   },
+   {
+    "part": "Casing",
+    "lead": 63,
+    "on_time": 0.8412617019446956,
+    "shelf_cost": 1116535.9153351414
+   },
+   {
+    "part": "Motor",
+    "lead": 69,
+    "on_time": 0.8686786045769743,
+    "shelf_cost": 1197629.9819198651
+   },
+   {
+    "part": "Impeller",
+    "lead": 44,
+    "on_time": 0.883381445615208,
+    "shelf_cost": 1203471.0176385203
+   },
+   {
+    "part": "Shaft",
+    "lead": 32,
+    "on_time": 0.8950738137891093,
+    "shelf_cost": 1205102.29788362
+   },
+   {
+    "part": "Bearings",
+    "lead": 29,
+    "on_time": 0.9005241376596407,
+    "shelf_cost": 1206509.9004491752
+   },
+   {
+    "part": "Coupling",
+    "lead": 23,
+    "on_time": 0.9005241376596407,
+    "shelf_cost": 1206509.9004491752
+   },
+   {
+    "part": "Baseplate",
+    "lead": 22,
+    "on_time": 0.9005241376596407,
+    "shelf_cost": 1206509.9004491752
+   }
+  ],
+  "dearest part first": [
+   {
+    "part": "Drive",
+    "lead": 90,
+    "on_time": 0.3186240782242285,
+    "shelf_cost": 1005400.6226498514
+   },
+   {
+    "part": "Motor",
+    "lead": 69,
+    "on_time": 0.3290081065340629,
+    "shelf_cost": 1086494.6892345753
+   },
+   {
+    "part": "Casing",
+    "lead": 63,
+    "on_time": 0.34910126212922205,
+    "shelf_cost": 1120894.2643505014
+   },
+   {
+    "part": "Mechanical seal",
+    "lead": 91,
+    "on_time": 0.587952616542176,
+    "shelf_cost": 1191853.5749744999
+   },
+   {
+    "part": "Impeller",
+    "lead": 44,
+    "on_time": 0.5979040229812039,
+    "shelf_cost": 1197694.6106931549
+   },
+   {
+    "part": "Baseplate",
+    "lead": 22,
+    "on_time": 0.5979040229812039,
+    "shelf_cost": 1197694.6106931549
+   },
+   {
+    "part": "Shaft",
+    "lead": 32,
+    "on_time": 0.6058178341712095,
+    "shelf_cost": 1199325.8909382545
+   },
+   {
+    "part": "Bearings",
+    "lead": 29,
+    "on_time": 0.6095068074736449,
+    "shelf_cost": 1200733.4935038094
+   },
+   {
+    "part": "Coupling",
+    "lead": 23,
+    "on_time": 0.6095068074736449,
+    "shelf_cost": 1200733.4935038094
+   },
+   {
+    "part": "Wear rings",
+    "lead": 41,
+    "on_time": 0.7185049367074141,
+    "shelf_cost": 1205678.5510482802
+   },
+   {
+    "part": "Fasteners",
+    "lead": 13,
+    "on_time": 0.7651615641338259,
+    "shelf_cost": 1206139.0499549718
+   },
+   {
+    "part": "Gasket",
+    "lead": 18,
+    "on_time": 0.9005241376596407,
+    "shelf_cost": 1206509.9004491752
+   }
+  ],
+  "longest lead time first": [
+   {
+    "part": "Drive",
+    "lead": 90,
+    "on_time": 0.3186240782242285,
+    "shelf_cost": 1005400.6226498514
+   },
+   {
+    "part": "Mechanical seal",
+    "lead": 91,
+    "on_time": 0.5366232689698225,
+    "shelf_cost": 1076359.9332738495
+   },
+   {
+    "part": "Motor",
+    "lead": 69,
+    "on_time": 0.5541119385259792,
+    "shelf_cost": 1157453.9998585735
+   },
+   {
+    "part": "Casing",
+    "lead": 63,
+    "on_time": 0.587952616542176,
+    "shelf_cost": 1191853.5749744999
+   },
+   {
+    "part": "Impeller",
+    "lead": 44,
+    "on_time": 0.5979040229812039,
+    "shelf_cost": 1197694.6106931549
+   },
+   {
+    "part": "Wear rings",
+    "lead": 41,
+    "on_time": 0.704827225753002,
+    "shelf_cost": 1202639.6682376256
+   },
+   {
+    "part": "Shaft",
+    "lead": 32,
+    "on_time": 0.7141562641467779,
+    "shelf_cost": 1204270.9484827253
+   },
+   {
+    "part": "Bearings",
+    "lead": 29,
+    "on_time": 0.7185049367074141,
+    "shelf_cost": 1205678.5510482802
+   },
+   {
+    "part": "Coupling",
+    "lead": 23,
+    "on_time": 0.7185049367074141,
+    "shelf_cost": 1205678.5510482802
+   },
+   {
+    "part": "Baseplate",
+    "lead": 22,
+    "on_time": 0.7185049367074141,
+    "shelf_cost": 1205678.5510482802
+   },
+   {
+    "part": "Gasket",
+    "lead": 18,
+    "on_time": 0.8456136179096861,
+    "shelf_cost": 1206049.4015424836
+   },
+   {
+    "part": "Fasteners",
+    "lead": 13,
+    "on_time": 0.9005241376596407,
+    "shelf_cost": 1206509.9004491752
+   }
+  ]
+ },
+ "same_result_by_padding_everything": {
+  "extra_days_on_every_part": 11,
+  "on_time": 0.9125419446656392,
+  "shelf_cost": 1396515.8888773972
+ },
+ "each_part_today": {
+  "Casing": 0.933,
+  "Impeller": 0.977,
+  "Shaft": 0.977,
+  "Mechanical seal": 0.588,
+  "Bearings": 0.988,
+  "Motor": 0.96,
+  "Drive": 0.909,
+  "Coupling": 0.99,
+  "Wear rings": 0.841,
+  "Gasket": 0.841,
+  "Baseplate": 0.99,
+  "Fasteners": 0.933
+ }
+}
