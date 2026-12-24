@@ -10,8 +10,10 @@ const rs = x => '₹' + Math.round(x).toLocaleString('en-IN'), pc = x => Math.ro
 let lead = Object.fromEntries(names.map(k => [k, P[k].erp])), pick = 'Mechanical seal', gap = 1, want = 1, run = null
 const base = result(P, lead, C)
 
-const gl = new T.WebGLRenderer({ canvas: $('gl'), antialias: true }); gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.ACESFilmicToneMapping
-const scene = new T.Scene(); scene.background = new T.Color('#d9dde2'); scene.environment = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75
+// Without 3D graphics, show a picture and keep the panel working.
+const flat = () => { const d = document.createElement('div'); d.style.padding = '24px'; d.innerHTML = '<p>This browser cannot show the 3D view, so here is a picture. The panel still works.</p><img src="scene.jpg" alt="A picture of the 3D view" style="width:100%;border-radius:6px">'; for (const c of $('stage').children) c.style.display = 'none'; $('stage').append(d); $('stage').style.overflow = 'auto'; return { domElement: $('gl'), shadowMap: {}, setPixelRatio() { }, setSize() { }, setAnimationLoop() { }, render() { }, capabilities: { getMaxAnisotropy: () => 1 } } }
+const gl = (() => { try { return new T.WebGLRenderer({ canvas: $('gl'), antialias: true }) } catch { return flat() } })(); gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.ACESFilmicToneMapping
+const scene = new T.Scene(); scene.background = new T.Color('#d9dde2'); if (gl.compile) scene.environment = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75
 const cam = new T.PerspectiveCamera(32, 1, .1, 300), orb = new OrbitControls(cam, gl.domElement); orb.enableDamping = !calm; orb.enablePan = false; orb.minDistance = 10; orb.maxDistance = 75; orb.maxPolarAngle = 1.55
 const sun = new T.DirectionalLight('#fff', 2.2); sun.position.set(8, 22, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 16, bottom: -12 }); scene.add(sun)
 const floor = new T.Mesh(new T.PlaneGeometry(240, 240), new T.MeshStandardMaterial({ color: '#c9ced5', roughness: .95 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -3.55; floor.receiveShadow = true; scene.add(floor)
