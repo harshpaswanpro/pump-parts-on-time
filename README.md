@@ -2,11 +2,11 @@
 
 **A pump maker's system holds a lead time for each of 12 bought parts. Every one is longer than the average delivery. So why do only 29% of pumps ship on time, and which lead time should be corrected first?**
 
-A 3D pump you can take apart, part by part.
+A 3D engineer's loft, where twelve parts float above a blueprint and you decide which three to fix.
 
 **[Open the live page](https://harshpaswanpro.github.io/pump-parts-on-time/)**
 
-![A pump pulled apart into twelve parts](assets/pump.png)
+![Twelve pump parts above a blueprint in a bright loft](assets/loft.jpg)
 
 > The pump, its suppliers, days and prices are all made up. They are in [`config.yml`](config.yml).
 
@@ -26,9 +26,12 @@ A 3D pump you can take apart, part by part.
 
 ## What you can do on the page
 
-- Pull the pump apart and click any part
-- Change how early a part is ordered, or correct it
-- Build one pump and see which part holds it up
+- **Choose three lead times to correct** and compare your choice with the best three and the dearest three
+- **Build one pump.** Parts come down as their deliveries arrive, and you see which one holds it up
+- Open the workbench and change any part, day by day
+
+![Choosing three parts](assets/choose.jpg)
+![A pump with all twelve parts](assets/built.jpg)
 
 ## What this does not show
 

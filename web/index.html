@@ -1,25 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pump parts on time</title>
-<meta name="description" content="Take a pump apart in 3D and find which wrong lead time makes it ship late.">
-<style>
-:root{--ink:#1c2733;--soft:#525f6c;--blue:#1f5f8b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#d9dde2;color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Arial,sans-serif}
-#stage{position:fixed;inset:0 0 0 410px}#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-main{position:fixed;inset:0 auto 0 0;width:410px;overflow:auto;background:#fff;padding:22px 26px 28px}h1{font-size:30px;line-height:1.1;margin:0 0 10px;text-wrap:balance}h2{font-size:20px;margin:18px 0 4px}p{margin:0 0 10px}.soft{color:var(--soft);font-size:15px}
-.score{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center;margin:12px 0}.score b{font-size:58px;line-height:1;font-variant-numeric:tabular-nums;color:var(--blue)}
-button{font:inherit;font-weight:600;border:0;border-radius:5px;min-height:44px;padding:8px 14px;background:#e6ebf0;color:var(--ink);cursor:pointer}button:hover{background:#d3dbe3}.go{background:var(--blue);color:#fff}.go:hover{background:#174a6d}:focus-visible{outline:3px solid #e2572b;outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.box{background:#f1f4f7;padding:4px 16px 12px;border-radius:6px;margin:14px 0}label{display:grid;grid-template-columns:1fr auto}label input{grid-column:1/-1}input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--blue)}
-#list button{position:relative;display:grid;grid-template-columns:130px 1fr 46px;align-items:center;gap:8px;width:100%;min-height:34px;padding:3px 6px;background:none;text-align:left;font-weight:400}#list button[aria-pressed=true]{background:#e6ebf0;font-weight:700}#list i{height:12px;border-radius:2px;display:block}#list b{text-align:right;font-variant-numeric:tabular-nums}
-#over{position:fixed;left:434px;right:24px;bottom:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#over label{background:#fff;padding:6px 14px;border-radius:6px;width:230px}#day{background:#1d6b4f;color:#fff;padding:11px 18px;border-radius:6px;font-weight:700}#day.bad{background:#b3261e}details{margin-top:14px}summary{font-weight:600;cursor:pointer;min-height:32px}a{color:var(--blue)}
-@media(max-width:760px){#stage{position:relative;inset:auto;height:58vh}main{position:static;width:auto}#over{position:absolute;left:12px;right:12px;bottom:auto;top:calc(58vh - 62px);gap:8px;flex-wrap:nowrap}#over label{flex:1;width:auto;padding:4px 10px;font-size:14px}#over label input{height:22px}#day{position:fixed;top:10px;left:12px;right:12px}}
+<meta name="description" content="A pump needs 12 bought parts and ships when the last one arrives. Choose three lead times to correct, then build one pump.">
+<style>/*BASE*/
+:root{--back:#e9eef0;--text:#132b3f;--veil:#eef3f5;--blue:#1f5b8c;--red:#c93a20;--amber:#8f5a00;--green:#1c6f4b;--paper:rgba(250,251,249,.96)}h1,h2{font-weight:800;line-height:.95;letter-spacing:-.03em}
+button{border:1.5px solid var(--blue);border-radius:2px;background:#fff;color:var(--blue);padding:11px 18px}button:hover{background:#dcebf6}button.go{background:var(--blue);color:#fff}button.go:hover{background:#2b74ae}button:disabled{opacity:.4}:focus-visible{outline:3px solid #e8a81e;outline-offset:3px}
+#top{position:fixed;top:16px;right:clamp(12px,3vw,34px);display:flex;gap:6px;z-index:3}#top button{min-height:42px;padding:8px 15px;font-size:15px}#top [aria-pressed=true]{background:var(--blue);color:#fff}
+#intro{position:fixed;left:clamp(14px,3.4vw,52px);top:clamp(70px,13vh,130px);width:min(440px,calc(100vw - 28px));display:grid;gap:16px;background:var(--paper);border-top:5px solid var(--blue);padding:24px 26px 26px}#intro h1{font-size:clamp(50px,5.2vw,78px);color:var(--blue)}#intro p{font-size:18px}
+#play{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--blue);padding:16px clamp(14px,3.4vw,52px) 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 44px;align-items:center}#big{font:800 clamp(56px,7vw,104px)/.85 Head;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:-.04em}#big span{display:block;font:500 15.5px/1.2 Body;letter-spacing:0;color:var(--text);margin-top:6px}#play h2{font-size:clamp(24px,2.3vw,33px)}#play p{max-width:46em;margin-top:6px}
+#set{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:10px}#set div{display:flex;gap:8px;align-items:center}#set div button{min-width:42px;min-height:40px;padding:0}#set b{min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+.tag{background:var(--paper);border:1.5px solid var(--blue);border-radius:2px;padding:3px 8px;min-height:0;font:600 14.5px/1.25 Body;color:var(--text);white-space:nowrap;text-align:center}.tag span{display:block;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}button.tag:hover{background:#dcebf6}.tag.on{background:var(--blue);color:#fff}.tag.bad{border-color:var(--red)}.tag.bad span{color:var(--red)}.tag.ok{border-color:var(--green)}.tag.ok span{color:var(--green)}.tag.on span{color:#fff}
+#day{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:9px 20px;font:700 21px Head;white-space:nowrap}#day.bad{background:var(--red)}
+dialog{border-radius:2px;background:#fff;color:var(--text)}dialog::backdrop{background:rgba(19,43,63,.6)}dialog h2{font-size:38px;color:var(--blue);margin-bottom:12px}dialog button{margin-top:18px}a{color:var(--blue)}
+@media(max-width:820px){#intro{top:auto;bottom:16px;gap:10px}#intro h1{font-size:12.5vw}#intro{padding:16px 18px 18px}#intro p{font-size:16.5px}#play{grid-template-columns:1fr;gap:8px;padding:12px 14px 14px}#play p{font-size:15.5px;margin-top:3px}#big{font-size:44px;display:flex;gap:10px;align-items:center}#big span{font-size:14px;margin:0}#acts button{padding:9px 13px;font-size:15px}.tag{font-size:12px;padding:2px 5px}.tag span{font-size:11.5px}#day{top:70px;font-size:17px}}
 </style></head><body>
-<div id="stage"><canvas id="gl" tabindex="0" aria-label="A water pump pulled apart into twelve parts, each labelled with how often it arrives on time. The list in the panel holds the same information."></canvas></div>
-<main><h1>Every lead time looks safe. So why do pumps ship late?</h1>
-<p class="soft">A pump waits for its last part. Take it apart, find the weak part and correct its lead time.</p>
-<div class="score" aria-live="polite"><b id="big"></b><span>of pumps ship on time. <span id="late"></span></span></div><p id="cost"></p>
-<div class="row"><button class="go" id="three">Fix the 3 likeliest to be late</button><button id="dear">Fix the 3 dearest</button><button id="reset">Start again</button></div>
-<div class="box"><h2 id="pn"></h2><p class="soft" id="pi"></p><label for="lead">Order it this early <b id="lv"></b><input id="lead" type="range"></label><p id="po"></p><button id="fix">Correct this lead time</button></div>
-<h2>Parts, most often late first</h2><div id="list"></div>
-<details><summary>What is made up</summary><p class="soft">The pump, its suppliers, days and prices are all made up. Arrival days follow a bell curve and suppliers do not affect each other. Real delays have more very late cases, and one storm can hold up several parts. “Correct” means early enough to arrive on time 99% of the time. <a href="https://github.com/harshpaswanpro/pump-parts-on-time">See the method and code</a>.</p><p class="soft">A practice project by Harsh Paswan, not connected to any pump maker.</p></details></main>
-<div id="over"><button class="go" id="go">Build one pump</button><label for="ex">Pull it apart<input id="ex" type="range" min="0" max="100" value="100"></label><div id="day" role="status" hidden><span id="dt"></span></div></div>
-<!--APP--></body></html>
+<canvas id="gl" tabindex="0" aria-label="An engineer's loft. The twelve parts of a pump float above a blueprint. All numbers are in the text and buttons."></canvas><img id="flat" alt="Pump parts above a blueprint in a bright loft." hidden>
+<div id="hots"></div><div id="day" role="status" hidden></div><div id="top"><button id="sound" aria-pressed="false">Sound</button><button id="about">How it works</button></div>
+<section id="intro"><h1>Pump parts on time</h1><p>A pump ships when its last part arrives. This one needs 12, and every delivery time in the system is longer than the average. So why do only 29% of pumps ship on time?</p><div class="row"><button class="go" id="start">Fix three delivery times</button><button id="skip">Open the workbench</button></div></section>
+<section id="play" hidden><div id="big"></div><div><h2 id="who" aria-live="polite"></h2><p id="msg" aria-live="polite"></p><div id="set"></div></div><div class="row" id="acts"></div></section>
+<div id="sr"></div><div id="veil"></div>
+<dialog id="info"><h2>How it works</h2>
+<p>A factory orders parts early. How early depends on the delivery time saved in its system. If that number is too short, the part is often late, and one late part holds up the whole pump.</p>
+<h3>Small risks multiply</h3><p>If each of 12 parts is on time 95% of the time, only 54% of pumps ship on time.</p>
+<h3>What correcting means</h3><p>The page sets the delivery time so that the part arrives on time 99% of the time. Parts that come early must be paid for and stored, so more days cost money.</p>
+<h3>What is not real</h3><p>The pump, suppliers, days and prices are made up. Arrival days follow a bell curve, and real delays have more very late cases.</p>
+<p><a href="https://github.com/harshpaswanpro/pump-parts-on-time">Code, tests and results</a>. A practice project by Harsh Paswan. Not connected to any pump maker.</p>
+<button id="shut">Close</button></dialog>
+<!--APP-->
+</body></html>
