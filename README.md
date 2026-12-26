@@ -1,5 +1,7 @@
 # Pump parts on time
 
+> **Why do only 29% of pumps ship on time?** Three cheap parts cause most of it. Fixing their lead times lifts it to 68%.
+
 **A pump maker's system holds a lead time for each of 12 bought parts. Every one is longer than the average delivery. So why do only 29% of pumps ship on time, and which lead time should be corrected first?**
 
 A 3D engineer's loft, where twelve parts float above a blueprint and you decide which three to fix.
