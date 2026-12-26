@@ -51,3 +51,5 @@ pytest            # 7 tests, including that the page matches Python
 [`reports/lead_times.xlsx`](reports/lead_times.xlsx) has the same model with live formulas. Put a 1 beside a part to correct it.
 
 The code is under the MIT License. This is a personal practice project, not connected to any pump maker.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
